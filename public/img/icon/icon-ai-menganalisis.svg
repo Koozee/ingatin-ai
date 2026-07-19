@@ -1,0 +1,29 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5E4FA"/>
+      <stop offset="100%" stop-color="#E9CBF3"/>
+    </linearGradient>
+    <linearGradient id="brain1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C864E8"/>
+      <stop offset="100%" stop-color="#A742D6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="192" height="192" rx="42" fill="url(#bg5)"/>
+
+  <!-- Brain shape -->
+  <path d="M78 54c-12 0-20 9-20 19-8 3-13 12-11 21-7 5-9 16-3 24-3 10 4 21 16 22 3 9 13 14 22 11
+           8 3 18-1 22-8 4 7 14 11 22 8 12-3 19-13 16-22 12-1 19-12 16-22
+           6-8 4-19-3-24 2-9-3-18-11-21 0-10-8-19-20-19-6 0-11 2-15 6-4-4-9-6-15-6-6 0-11 2-15 6-4-4-9-6-15-6z"
+        fill="url(#brain1)"/>
+
+  <!-- Center divider -->
+  <path d="M100 60c0 30 0 60 0 88" stroke="#8A2FBE" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- Circuit dots -->
+  <circle cx="72" cy="90" r="4" fill="#FFF6F2"/>
+  <circle cx="128" cy="90" r="4" fill="#FFF6F2"/>
+  <circle cx="85" cy="118" r="4" fill="#FFF6F2"/>
+  <circle cx="115" cy="118" r="4" fill="#FFF6F2"/>
+</svg>
