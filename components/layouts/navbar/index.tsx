@@ -1,53 +1,80 @@
 "use client";
-import Image from "next/image";
+
 import Link from "next/link";
-import { BsList, BsX } from "react-icons/bs";
-import { NavLinks } from "./NavLinks";
-import { MobileMenu } from "./MobileMenu";
-import { navLink } from "./nav-data";
 import { useState } from "react";
-import { ButtonNav } from "@/components/ui/ButtonNav";
+import { MobileMenu } from "./MobileMenu";
+import { NavLinks } from "./NavLinks";
+import { navLink } from "./nav-data";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+
   const handleMobileOpen = () => {
-    setMobileOpen(!mobileOpen);
+    setMobileOpen((prev) => !prev);
   };
+
   return (
-    <header className="px-10 py-3 border-b-2 border-gray-700 bg-gray-900 sticky top-0 z-50">
-      <div className="w-full container mx-auto flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold">
-          <Image
-            src="/img/logo.webp"
-            alt="Logo"
-            width={150}
-            height={150}
-            loading="eager"
-            priority={true}
-          />
+    <header className="sticky top-0 z-50 w-full border-b border-[#E3DCCB] bg-[#F6F1E7]/95 px-6 backdrop-blur-sm md:px-10 lg:px-12">
+      <div className="mx-auto flex h-[74px] w-full max-w-md items-center justify-between md:max-w-3xl lg:max-w-6xl">
+        <Link
+          href="/"
+          className="font-serif text-[26px] font-normal leading-none tracking-[-0.02em] text-[#1B2A22]"
+        >
+          Ingatin.ai
         </Link>
 
-        {/* Desktop Navigation & Actions */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-7 md:flex lg:gap-9">
           <NavLinks navLinks={navLink} isMobile={false} />
-          <ButtonNav href="/login" label="Masuk" variant="primary" />
+          <Link
+            href="#cta"
+            className="inline-flex items-center justify-center rounded-xl bg-[#D9622B] px-4 py-2 text-sm font-bold text-[#1B2A22] transition-colors hover:bg-[#C85622]"
+          >
+            Mulai di WhatsApp
+          </Link>
         </div>
 
-        {/* Hamburger Menu Button (Mobile) */}
         <button
+          type="button"
           onClick={handleMobileOpen}
-          className="cursor-pointer md:hidden p-2 focus:outline-none"
-          aria-label="Toggle Navigation Menu"
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+          className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-[#1B2A22] transition-opacity hover:opacity-75 md:hidden"
         >
+          <span>{mobileOpen ? "Tutup" : "Menu"}</span>
           {mobileOpen ? (
-            <BsX className="text-2xl" color="#ffffff" />
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 13 13"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 2L11 11M11 2L2 11"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            </svg>
           ) : (
-            <BsList className="text-2xl" color="#ffffff" />
+            <svg
+              width="13"
+              height="11"
+              viewBox="0 0 13 11"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M1 1.5H12M1 5.5H12M1 9.5H12"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            </svg>
           )}
         </button>
       </div>
 
-      {/* Mobile Drawer/Menu */}
       <MobileMenu
         mobileOpen={mobileOpen}
         handleMobileOpen={handleMobileOpen}

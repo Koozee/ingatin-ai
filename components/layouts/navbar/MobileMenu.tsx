@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { TNavLink } from "./types";
 import { NavLinks } from "./NavLinks";
-import { ButtonNav } from "@/components/ui/ButtonNav";
 
 interface MobileMenuProps {
   mobileOpen: boolean;
@@ -16,19 +16,25 @@ export function MobileMenu({
   if (!mobileOpen) return null;
 
   return (
-    <nav className="absolute top-full left-0 right-0 md:hidden w-full bg-gray-900 p-6 border-t-2 border-b-2 border-gray-700 shadow-lg transition-all duration-300">
-      <NavLinks
-        navLinks={navLinks}
-        isMobile={true}
-        onItemClick={handleMobileOpen}
-      />
-      <div className="mt-6 pt-4 border-t border-gray-800 flex justify-center">
-        <ButtonNav
-          href="/login"
-          label="Masuk"
-          className="w-full text-center justify-center"
-          onClick={handleMobileOpen}
+    <nav
+      aria-label="Mobile navigation"
+      className="absolute top-full right-0 left-0 w-full border-b border-[#E3DCCB] bg-[#F6F1E7] px-6 py-5 shadow-sm md:hidden"
+    >
+      <div className="mx-auto flex w-full max-w-md flex-col">
+        <NavLinks
+          navLinks={navLinks}
+          isMobile={true}
+          onItemClick={handleMobileOpen}
         />
+        <div className="mt-4 border-t border-[#E3DCCB] pt-4">
+          <Link
+            href="#cta"
+            onClick={handleMobileOpen}
+            className="flex h-12 w-full items-center justify-center rounded-xl bg-[#D9622B] px-5 text-center text-sm font-bold text-[#1B2A22] transition-colors hover:bg-[#C85622]"
+          >
+            Mulai di WhatsApp
+          </Link>
+        </div>
       </div>
     </nav>
   );

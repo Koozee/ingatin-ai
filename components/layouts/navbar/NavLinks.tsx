@@ -16,22 +16,19 @@ export function NavLinks({
     <ul
       className={
         isMobile
-          ? "flex flex-col gap-4 text-center"
-          : "flex items-center gap-8"
+          ? "flex flex-col divide-y divide-[#E3DCCB]"
+          : "flex items-center gap-7 lg:gap-9"
       }
     >
       {navLinks.map((item) => (
-        <li
-          key={item.id}
-          className={isMobile ? "pb-3" : ""}
-          onClick={onItemClick}
-        >
+        <li key={item.id}>
           <Link
             href={item.path}
+            onClick={onItemClick}
             className={
               isMobile
-                ? "text-xl font-semibold text-gray-200 hover:text-amber-600 transition-colors"
-                : "text-base font-medium text-gray-200 hover:text-amber-400 transition-colors"
+                ? "block py-3.5 text-base font-medium text-[#1B2A22] transition-colors hover:text-[#1F6F4A]"
+                : "text-sm font-medium text-[#536057] transition-colors hover:text-[#1B2A22]"
             }
           >
             {item.title}
