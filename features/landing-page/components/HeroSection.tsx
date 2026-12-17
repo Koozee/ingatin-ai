@@ -38,7 +38,7 @@ export function HeroSection() {
                     data-anim="hero-item"
                     className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center"
                 >
-                    <ButtonCTA variant="primary" href="#" className="sm:w-auto sm:px-7" />
+                    <ButtonCTA variant="primary" href="/register" className="sm:w-auto sm:px-7" />
                     <ButtonCTA
                         label="Lihat Cara Kerjanya"
                         variant="secondary"

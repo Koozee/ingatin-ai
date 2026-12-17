@@ -36,7 +36,7 @@ export function CtaSection() {
 
                 <div className="mt-8 w-full md:max-w-sm lg:max-w-none">
                     <ButtonCTA
-                        href="#"
+                        href="/register"
                         label="Mulai di WhatsApp"
                         variant="accent"
                     />

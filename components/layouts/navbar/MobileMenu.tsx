@@ -28,7 +28,7 @@ export function MobileMenu({
         />
         <div className="mt-4 border-t border-[#E3DCCB] pt-4">
           <Link
-            href="#cta"
+            href="/register"
             onClick={handleMobileOpen}
             className="flex h-12 w-full items-center justify-center rounded-xl bg-[#D9622B] px-5 text-center text-sm font-bold text-[#1B2A22] transition-colors hover:bg-[#C85622]"
           >

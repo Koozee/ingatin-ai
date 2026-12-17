@@ -26,7 +26,7 @@ export default function Navbar() {
         <div className="hidden items-center gap-7 md:flex lg:gap-9">
           <NavLinks navLinks={navLink} isMobile={false} />
           <Link
-            href="#cta"
+            href="/register"
             className="inline-flex items-center justify-center rounded-xl bg-[#D9622B] px-4 py-2 text-sm font-bold text-[#1B2A22] transition-colors hover:bg-[#C85622]"
           >
             Mulai di WhatsApp
